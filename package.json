@@ -1,0 +1,21 @@
+{
+  "name": "dc-bus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DC Bus Live — Real-time public bus tracker for the Davao City Interim Bus Service",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "concurrently --kill-others --names \"BACKEND,FRONTEND,SIMULATOR\" --prefix-colors \"bgBlue.bold,bgGreen.bold,bgMagenta.bold\" \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\" \"npm --prefix backend run simulate -- --wait-for-server\"",
+    "dev:no-sim": "concurrently --kill-others --names \"BACKEND,FRONTEND\" --prefix-colors \"bgBlue.bold,bgGreen.bold\" \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "prepare-data": "npm --prefix backend exec -- tsx backend/src/scripts/prepareData.ts",
+    "simulate": "npm --prefix backend run simulate",
+    "seed": "npm --prefix backend run seed",
+    "prune": "npm --prefix backend run prune",
+    "test": "npm --prefix backend run test",
+    "lint": "npm --prefix frontend run lint",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

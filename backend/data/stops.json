@@ -1,0 +1,471 @@
+[
+  {
+    "code": "STP-TORIL-DISTRICT-HALL",
+    "name": "Toril District Hall",
+    "lat": 7.01887,
+    "lng": 125.4972,
+    "coordinate_status": "approximate",
+    "osm_match": "Toril District Hall, Agton Street"
+  },
+  {
+    "code": "STP-SPED-BANGKAL",
+    "name": "SPED Bangkal",
+    "lat": 7.06156,
+    "lng": 125.56088,
+    "coordinate_status": "approximate",
+    "osm_match": "SPED Area, MacArthur Highway"
+  },
+  {
+    "code": "STP-TAHIMIK-AVE-MATINA",
+    "name": "Tahimik Ave. Matina",
+    "lat": 7.06102,
+    "lng": 125.56344,
+    "coordinate_status": "approximate",
+    "osm_match": "Tahimik corner MacArthur Highway"
+  },
+  {
+    "code": "STP-MATINA-CROSSING-CENTRAL-CONV",
+    "name": "Matina Crossing (Central Convenience Store)",
+    "lat": 7.05751,
+    "lng": 125.57174,
+    "coordinate_status": "approximate",
+    "osm_match": "Central Convenience Store, MacArthur Highway"
+  },
+  {
+    "code": "STP-KAWAYAN-DRIVE",
+    "name": "Kawayan Drive",
+    "lat": 7.05556,
+    "lng": 125.57614,
+    "coordinate_status": "approximate",
+    "osm_match": "Kawayan Drive corner MacArthur Highway"
+  },
+  {
+    "code": "STP-DGT",
+    "name": "DGT",
+    "lat": 7.05947,
+    "lng": 125.58302,
+    "coordinate_status": "approximate",
+    "osm_match": "Davao Global Township, MacArthur Highway side"
+  },
+  {
+    "code": "STP-WATER-DISTRICT-MATINA",
+    "name": "Water District Matina",
+    "lat": 7.06119,
+    "lng": 125.59071,
+    "coordinate_status": "approximate",
+    "osm_match": "Davao City Water District, MacArthur Highway side"
+  },
+  {
+    "code": "STP-GE-TORRES-SANDAWA",
+    "name": "GE Torres (Sandawa)",
+    "lat": 7.06096,
+    "lng": 125.60136,
+    "coordinate_status": "approximate",
+    "osm_match": "G. E. Torres Street, Sandawa"
+  },
+  {
+    "code": "STP-ALORICA-DAVAO",
+    "name": "Alorica Davao",
+    "lat": 7.0617,
+    "lng": 125.5917,
+    "coordinate_status": "approximate",
+    "osm_match": "Matina IT Park, MacArthur Highway"
+  },
+  {
+    "code": "STP-SHRINE-HILLS-MATINA",
+    "name": "Shrine Hills Matina",
+    "lat": 7.05817,
+    "lng": 125.57995,
+    "coordinate_status": "approximate",
+    "osm_match": "Shrine Hills entrance, MacArthur Highway"
+  },
+  {
+    "code": "STP-MATINA-CROSSING-TALOMO-POLIC",
+    "name": "Matina Crossing (Talomo Police Station)",
+    "lat": 7.05919,
+    "lng": 125.56783,
+    "coordinate_status": "approximate",
+    "osm_match": "Talomo Police Station, MacArthur Highway"
+  },
+  {
+    "code": "STP-SHELL-BANGKAL",
+    "name": "Shell Bangkal",
+    "lat": 7.06058,
+    "lng": 125.55489,
+    "coordinate_status": "approximate",
+    "osm_match": "Shell Bangkal, MacArthur Highway"
+  },
+  {
+    "code": "STP-COKE-ULAS",
+    "name": "Coke Ulas",
+    "lat": 7.05349,
+    "lng": 125.54431,
+    "coordinate_status": "approximate",
+    "osm_match": "Coca-Cola Ulas Sales Office, MacArthur Highway"
+  },
+  {
+    "code": "STP-MERCURY-PUAN",
+    "name": "Mercury Puan",
+    "lat": 7.05222,
+    "lng": 125.54295,
+    "coordinate_status": "approximate",
+    "osm_match": "Mercury Drug Puan, MacArthur Highway"
+  },
+  {
+    "code": "STP-APO-GOLF",
+    "name": "Apo Golf",
+    "lat": 7.04479,
+    "lng": 125.53249,
+    "coordinate_status": "approximate",
+    "osm_match": "Apo Golf side of MacArthur Highway"
+  },
+  {
+    "code": "STP-SHELL-BAGO-APLAYA",
+    "name": "Shell Bago Aplaya",
+    "lat": 7.04223,
+    "lng": 125.52866,
+    "coordinate_status": "approximate",
+    "osm_match": "Shell Bago Aplaya, MacArthur Highway"
+  },
+  {
+    "code": "STP-IWHA",
+    "name": "IWHA",
+    "lat": 7.03127,
+    "lng": 125.51255,
+    "coordinate_status": "approximate",
+    "osm_match": "Iwha corner MacArthur Highway"
+  },
+  {
+    "code": "STP-GTH",
+    "name": "GTH",
+    "lat": 7.0132,
+    "lng": 125.49009,
+    "coordinate_status": "approximate",
+    "osm_match": "Gaisano Grand Toril, MacArthur Highway"
+  },
+  {
+    "code": "STP-RED-CROSS-ROXAS",
+    "name": "Red Cross Roxas",
+    "lat": 7.07262,
+    "lng": 125.61157,
+    "coordinate_status": "approximate",
+    "osm_match": "Philippine Red Cross, Roxas Avenue"
+  },
+  {
+    "code": "STP-FELCRIS-CENTRALE",
+    "name": "Felcris Centrale",
+    "lat": 7.05982,
+    "lng": 125.60855,
+    "coordinate_status": "approximate",
+    "osm_match": "Felcris Centrale, Quimpo Boulevard"
+  },
+  {
+    "code": "STP-YELLOW-FIN-QUIMPO",
+    "name": "Yellow Fin Quimpo",
+    "lat": 7.05541,
+    "lng": 125.59969,
+    "coordinate_status": "approximate",
+    "osm_match": "Yellow Fin Seafood Restaurant, Quimpo Boulevard"
+  },
+  {
+    "code": "STP-COASTAL-ROAD-TIMES-BEACH",
+    "name": "Coastal Road Times Beach",
+    "lat": 7.042573,
+    "lng": 125.5889809,
+    "coordinate_status": "approximate",
+    "osm_match": "Davao City Coastal Road, Muslim Village, Times Beach, 76-A Bucana, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  {
+    "code": "STP-MINTAL-PALENGKE",
+    "name": "Mintal Palengke",
+    "lat": 7.09144,
+    "lng": 125.50297,
+    "coordinate_status": "approximate",
+    "osm_match": "Mintal Palengke bus stop"
+  },
+  {
+    "code": "STP-WELLSPRING-VILLAGE",
+    "name": "Wellspring Village",
+    "lat": 7.07236,
+    "lng": 125.52101,
+    "coordinate_status": "approximate",
+    "osm_match": "Wellspring Village side of Davao-Bukidnon Road"
+  },
+  {
+    "code": "STP-CATALUNAN-PEQUENO",
+    "name": "Catalunan Pequeno",
+    "lat": 7.07385,
+    "lng": 125.51906,
+    "coordinate_status": "approximate",
+    "osm_match": "Catalunan Pequeño, Davao-Bukidnon Road"
+  },
+  {
+    "code": "STP-PICHON-ST-COR-QUIRINO-AVE",
+    "name": "Pichon St. cor. Quirino Ave.",
+    "lat": 7.06828,
+    "lng": 125.60275,
+    "coordinate_status": "approximate",
+    "osm_match": "A. Pichon Street corner E. Quirino Avenue"
+  },
+  {
+    "code": "STP-GRAND-MENSENG-HOTEL",
+    "name": "Grand Menseng Hotel",
+    "lat": 7.06468,
+    "lng": 125.6067,
+    "coordinate_status": "approximate",
+    "osm_match": "Grand Men Seng Hotel, A. Pichon Street"
+  },
+  {
+    "code": "STP-CM-RECTO-AVE",
+    "name": "CM Recto Ave.",
+    "lat": 7.0725193,
+    "lng": 125.612199,
+    "coordinate_status": "approximate",
+    "osm_match": "C. M. Recto Avenue, Barangay 32-D, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  {
+    "code": "STP-SAN-PEDRO-ST",
+    "name": "San Pedro St.",
+    "lat": 7.0685363,
+    "lng": 125.6039818,
+    "coordinate_status": "approximate",
+    "osm_match": "San Pedro Street, Barangay 3-A, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  {
+    "code": "STP-HOPE-AVE-BANGKAL",
+    "name": "Hope Ave. Bangkal",
+    "lat": 7.06054,
+    "lng": 125.55471,
+    "coordinate_status": "approximate",
+    "osm_match": "Hope Avenue corner MacArthur Highway"
+  },
+  {
+    "code": "STP-JOLLIBEE-CABANTIAN",
+    "name": "Jollibee Cabantian",
+    "lat": 7.12767,
+    "lng": 125.61988,
+    "coordinate_status": "approximate",
+    "osm_match": "Jollibee Cabantian, Cabantian Road"
+  },
+  {
+    "code": "STP-NHA-BUHANGIN",
+    "name": "NHA Buhangin",
+    "lat": 7.11526,
+    "lng": 125.62407,
+    "coordinate_status": "approximate",
+    "osm_match": "NHA side of C. P. Garcia Highway"
+  },
+  {
+    "code": "STP-BUHANGIN-GYM",
+    "name": "Buhangin Gym",
+    "lat": 7.10953,
+    "lng": 125.61582,
+    "coordinate_status": "approximate",
+    "osm_match": "Buhangin District Hall bus stop, C. P. Garcia Highway"
+  },
+  {
+    "code": "STP-LADISLAWA",
+    "name": "Ladislawa",
+    "lat": 7.09855,
+    "lng": 125.61486,
+    "coordinate_status": "approximate",
+    "osm_match": "Ladislawa Avenue entrance"
+  },
+  {
+    "code": "STP-JP-LAUREL-FLYOVER",
+    "name": "JP Laurel Flyover",
+    "lat": 7.0945065,
+    "lng": 125.6142304,
+    "coordinate_status": "approximate",
+    "osm_match": "J. P. Laurel Avenue, Leonora, 19-B Garcia Heights, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  {
+    "code": "STP-BUHANGIN",
+    "name": "Buhangin",
+    "lat": 7.1087013,
+    "lng": 125.6134978,
+    "coordinate_status": "approximate",
+    "osm_match": "Buhangin, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  {
+    "code": "STP-PANACAN-DEPOT",
+    "name": "Panacan Depot",
+    "lat": 7.15167,
+    "lng": 125.65904,
+    "coordinate_status": "approximate",
+    "osm_match": "Panacan, Davao-Agusan Highway"
+  },
+  {
+    "code": "STP-STA-LUCIA-MALL",
+    "name": "Sta. Lucia Mall",
+    "lat": 7.1326,
+    "lng": 125.64266,
+    "coordinate_status": "approximate",
+    "osm_match": "Sta. Lucia Mall, C. P. Garcia Highway"
+  },
+  {
+    "code": "STP-MCDO-PAG-IBIG",
+    "name": "McDo Pag-IBIG",
+    "lat": 7.12587,
+    "lng": 125.63399,
+    "coordinate_status": "approximate",
+    "osm_match": "McDonald's beside Pag-IBIG Subdivision, C. P. Garcia Highway"
+  },
+  {
+    "code": "STP-MILAN-BUHANGIN",
+    "name": "Milan Buhangin",
+    "lat": 7.10891,
+    "lng": 125.6138,
+    "coordinate_status": "approximate",
+    "osm_match": "Milan, C. P. Garcia Highway"
+  },
+  {
+    "code": "STP-LAVERNA",
+    "name": "Laverna",
+    "lat": null,
+    "lng": null,
+    "coordinate_status": "missing"
+  },
+  {
+    "code": "STP-LANDMARK",
+    "name": "Landmark",
+    "lat": 7.14098,
+    "lng": 125.6517,
+    "coordinate_status": "approximate",
+    "osm_match": "Landmark 3 side of C. P. Garcia Highway"
+  },
+  {
+    "code": "STP-PANACAN-AVE",
+    "name": "Panacan Ave.",
+    "lat": 7.1425891,
+    "lng": 125.6579117,
+    "coordinate_status": "approximate",
+    "osm_match": "Panacan Avenue, Santo Rosario, Sasa, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  {
+    "code": "STP-DAVSAM-FERRY-TERMINAL",
+    "name": "DavSam Ferry Terminal",
+    "lat": 7.14598,
+    "lng": 125.66123,
+    "coordinate_status": "approximate",
+    "osm_match": "Davsam Ferry Terminal entrance, Davao-Agusan Highway"
+  },
+  {
+    "code": "STP-PUNAD-BYPASS",
+    "name": "Punad Bypass",
+    "lat": 7.1182703,
+    "lng": 125.6318831,
+    "coordinate_status": "approximate",
+    "osm_match": "Punad Village Bypass Road, Pareñas Compound, Alfonso Angliongto Sr., Cabantian, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  {
+    "code": "STP-ANGLIONGTO-ARCADE",
+    "name": "Angliongto Arcade",
+    "lat": null,
+    "lng": null,
+    "coordinate_status": "missing"
+  },
+  {
+    "code": "STP-PHILIPPINE-NIKKEI-JIN-KAI-IN",
+    "name": "Philippine Nikkei Jin Kai International School",
+    "lat": 7.10232,
+    "lng": 125.63282,
+    "coordinate_status": "approximate",
+    "osm_match": "Philippine Nikkei Jin Kai International School, Angliongto Road"
+  },
+  {
+    "code": "STP-CARMELITE-LANANG",
+    "name": "Carmelite Lanang",
+    "lat": 7.10017,
+    "lng": 125.62913,
+    "coordinate_status": "approximate",
+    "osm_match": "Carmelite Monastery, J. P. Laurel Avenue"
+  },
+  {
+    "code": "STP-MERCO-CABAGUIO",
+    "name": "Merco Cabaguio",
+    "lat": 7.09637,
+    "lng": 125.62067,
+    "coordinate_status": "approximate",
+    "osm_match": "Merco, J. P. Cabaguio Avenue"
+  },
+  {
+    "code": "STP-AGDAO-FLYOVER",
+    "name": "Agdao Flyover",
+    "lat": 7.0839836,
+    "lng": 125.6244098,
+    "coordinate_status": "approximate",
+    "osm_match": "Agdao Flyover, J. P. Cabaguio Avenue, San Miguel, Agdao Proper, Agdao District, Davao City, Davao Region, 8000, Philippines"
+  },
+  {
+    "code": "STP-STA-ANA-SOBRECAREY",
+    "name": "Sta. Ana Sobrecarey",
+    "lat": 7.07693,
+    "lng": 125.61949,
+    "coordinate_status": "approximate",
+    "osm_match": "Sobrecarey Street corner Santa Ana Avenue"
+  },
+  {
+    "code": "STP-JEROME-R-CASTILLO",
+    "name": "Jerome R. Castillo",
+    "lat": 7.09679,
+    "lng": 125.63807,
+    "coordinate_status": "approximate",
+    "osm_match": "Jerome, R. Castillo Street"
+  },
+  {
+    "code": "STP-NOVA-TIERRA",
+    "name": "Nova Tierra",
+    "lat": 7.10998,
+    "lng": 125.64881,
+    "coordinate_status": "approximate",
+    "osm_match": "Nova Tierra Square, Lanang"
+  },
+  {
+    "code": "STP-SASA-PALENGKE",
+    "name": "Sasa Palengke",
+    "lat": 7.13473,
+    "lng": 125.66158,
+    "coordinate_status": "approximate",
+    "osm_match": "Sasa Wet Market, Davao-Agusan Highway"
+  },
+  {
+    "code": "STP-SULPICIO-RD-SASA",
+    "name": "Sulpicio Rd. Sasa",
+    "lat": 7.12743,
+    "lng": 125.6618,
+    "coordinate_status": "approximate",
+    "osm_match": "Sulpicio Road corner Davao-Agusan Highway"
+  },
+  {
+    "code": "STP-DONA-SALUD",
+    "name": "Dona Salud",
+    "lat": 7.12245,
+    "lng": 125.65905,
+    "coordinate_status": "approximate",
+    "osm_match": "Doña Salud side of Davao-Agusan Highway"
+  },
+  {
+    "code": "STP-OLD-AIRPORT",
+    "name": "Old Airport",
+    "lat": null,
+    "lng": null,
+    "coordinate_status": "missing"
+  },
+  {
+    "code": "STP-PETRON-DONA-PILAR",
+    "name": "Petron Dona Pilar",
+    "lat": 7.11416,
+    "lng": 125.65224,
+    "coordinate_status": "approximate",
+    "osm_match": "Petron, Davao-Agusan Highway"
+  },
+  {
+    "code": "STP-STARBUCKS-DAMOSA",
+    "name": "Starbucks Damosa",
+    "lat": 7.10311,
+    "lng": 125.63277,
+    "coordinate_status": "approximate",
+    "osm_match": "Starbucks Damosa, Angliongto Road"
+  }
+]

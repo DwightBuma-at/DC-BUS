@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment variables
+.env
+backend/.env
+frontend/.env
+
+# Database & local state
+backend/*.sqlite
+backend/*.sqlite-wal
+backend/*.sqlite-shm
+
+# Builds
+frontend/dist/
+backend/dist/
+*.local
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local only
+.env.*
+!.env.example
+*.sqlite*
+*.tsbuildinfo
+.claude/
+_backup-before-redesign/

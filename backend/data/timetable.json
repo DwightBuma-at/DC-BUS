@@ -1,0 +1,20 @@
+{
+  "note": "ESTIMATED. The city publishes service hours (Mon-Sat, 6-10 AM and 4-9 PM) and up to three trips per bus, but no times per route. Edit this file when official times are available.",
+  "max_trips_per_bus": 3,
+  "average_kph": 22,
+  "return_kph": 28,
+  "stop_seconds": 25,
+  "turnaround_min": 8,
+  "max_stagger_min": 70,
+  "buses": {
+    "R102": ["DEMO-01"],
+    "R103": ["DEMO-02"],
+    "R402": ["DEMO-03"],
+    "R403": ["DEMO-04"],
+    "R503": ["DEMO-05"],
+    "R603": ["DEMO-06", "DEMO-07"],
+    "R763": ["DEMO-08"],
+    "R783": ["DEMO-09"],
+    "R793": ["DEMO-10"]
+  }
+}

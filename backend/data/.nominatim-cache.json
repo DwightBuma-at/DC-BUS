@@ -1,0 +1,290 @@
+{
+  "Toril District Hall": {
+    "lat": 7.0189992,
+    "lng": 125.4977636,
+    "display_name": "Toril District Hall, Agton Street, Purok 19, Saypon, Crossing Bayabas, Toril District, Davao City, Davao Region, 8025, Philippines"
+  },
+  "SPED Bangkal": {
+    "lat": 7.0604851,
+    "lng": 125.5612629,
+    "display_name": "Deaf Ministries International Philippines, 7th Avenue, SM Village, Bangkal, Talomo Proper, Talomo District, Davao City, Davao Region, 8023, Philippines"
+  },
+  "Tahimik Ave. Matina": {
+    "lat": 7.0619587,
+    "lng": 125.5638664,
+    "display_name": "Tahimik Avenue, Nabua, Balusong, 74-A Matina Crossing, Talomo District, Davao City, Davao Region, 8021, Philippines"
+  },
+  "Matina Crossing (Central Convenience Store)": {
+    "lat": 7.0587144,
+    "lng": 125.5688143,
+    "display_name": "74-A Matina Crossing, Talomo District, Davao City, Davao Region, 8021, Philippines"
+  },
+  "Kawayan Drive": {
+    "lat": 7.0508554,
+    "lng": 125.5702292,
+    "display_name": "Kawayan Drive, Pag-asa Village, 75-A Matina Aplaya, Talomo District, Davao City, Davao Region, 8021, Philippines"
+  },
+  "DGT": {
+    "lat": 7.0557722,
+    "lng": 125.5820829,
+    "display_name": "Davao Global Township, 74-A Matina Crossing, Talomo District, Davao City, Davao Region, 8021, Philippines"
+  },
+  "Water District Matina": {
+    "lat": 7.0538976,
+    "lng": 125.5763203,
+    "display_name": "RIA Aquastar Water Refilling Station, 163, Tinikling Street, San Antonio, Balusong, 74-A Matina Crossing, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "GE Torres (Sandawa)": {
+    "lat": 7.061001,
+    "lng": 125.6015382,
+    "display_name": "Sandawa, 76-A Bucana, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Alorica Davao": {
+    "lat": null,
+    "lng": null
+  },
+  "Shrine Hills Matina": {
+    "lat": 7.0707941,
+    "lng": 125.5779316,
+    "display_name": "Shrine Hills, Matina Pangi, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Matina Crossing (Talomo Police Station)": {
+    "lat": 7.059356,
+    "lng": 125.5679003,
+    "display_name": "Talomo Police Station, MacArthur Highway, Arroyo Compound, Balusong, 74-A Matina Crossing, Talomo District, Davao City, Davao Region, 8021, Philippines"
+  },
+  "Shell Bangkal": {
+    "lat": 7.0608094,
+    "lng": 125.5548484,
+    "display_name": "Shell Mobility, Bangkal, Talomo Proper, Talomo District, Davao City, Davao Region, 8023, Philippines"
+  },
+  "Mercury Puan": {
+    "lat": 7.052452,
+    "lng": 125.5427265,
+    "display_name": "Mercury Drug, MacArthur Highway, Vietnam, Puan, Talomo Proper, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Apo Golf": {
+    "lat": 7.0498522,
+    "lng": 125.528232,
+    "display_name": "Apo Golf and Country Club, Lotus Street, Amiya Resort Residences, Durian, Bago Gallera, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Shell Bago Aplaya": {
+    "lat": 7.0426651,
+    "lng": 125.5283681,
+    "display_name": "Shell, Bago Aplaya, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "IWHA": {
+    "lat": 7.0360214,
+    "lng": 125.509988,
+    "display_name": "Iwha Village, Dumoy, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "GTH": {
+    "lat": 7.0301993,
+    "lng": 125.5006383,
+    "display_name": "Purok 13, Manggahan, Lubogan, Toril District, Davao City, Davao Region, 8025, Philippines"
+  },
+  "Red Cross Roxas": {
+    "lat": 7.0724721,
+    "lng": 125.6113945,
+    "display_name": "Philippine Red Cross - Davao City Chapter, M. Roxas Avenue, Barangay 34-D, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Felcris Centrale": {
+    "lat": 7.0594923,
+    "lng": 125.6088952,
+    "display_name": "Felcris Centrale, Quimpo Boulevard, Barangay 40-D, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Yellow Fin Quimpo": {
+    "lat": 7.0597108,
+    "lng": 125.6084445,
+    "display_name": "Quimpo Boulevard, Barangay 40-D, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Coastal Road Times Beach": {
+    "lat": 7.042573,
+    "lng": 125.5889809,
+    "display_name": "Davao City Coastal Road, Muslim Village, Times Beach, 76-A Bucana, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Mintal Palengke": {
+    "lat": 7.0914353,
+    "lng": 125.5029073,
+    "display_name": "Mintal Palengke, San Francisco Street, Purok 13, Basak, Santo Niño, Tugbok District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Wellspring Village": {
+    "lat": 7.071531,
+    "lng": 125.5276505,
+    "display_name": "Wellspring Village 2, Walog, Catalunan Pequeño, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Catalunan Pequeno": {
+    "lat": 7.0754348,
+    "lng": 125.520254,
+    "display_name": "Catalunan Pequeño, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Pichon St. cor. Quirino Ave.": {
+    "lat": 7.0646405,
+    "lng": 125.6067414,
+    "display_name": "A. Pichon Street, Purok 4, Barangay 2-A, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Grand Menseng Hotel": {
+    "lat": null,
+    "lng": null
+  },
+  "CM Recto Ave.": {
+    "lat": 7.0725193,
+    "lng": 125.612199,
+    "display_name": "C. M. Recto Avenue, Barangay 32-D, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "San Pedro St.": {
+    "lat": 7.0685363,
+    "lng": 125.6039818,
+    "display_name": "San Pedro Street, Barangay 3-A, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Hope Ave. Bangkal": {
+    "lat": 7.0631433,
+    "lng": 125.5552231,
+    "display_name": "National Archives Of The Philippines, Carlos P. Garcia Highway, Zabate Village, Bangkal, Talomo Proper, Talomo District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Jollibee Cabantian": {
+    "lat": 7.127512,
+    "lng": 125.6196616,
+    "display_name": "Jollibee, Barcelona Street, Chula Vista, Cabantian, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "NHA Buhangin": {
+    "lat": 7.1133031,
+    "lng": 125.6260807,
+    "display_name": "NHA, Buhangin, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Buhangin Gym": {
+    "lat": 7.1132937,
+    "lng": 125.6246752,
+    "display_name": "NHA Buhangin Gym Street, NHA, Buhangin, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Ladislawa": {
+    "lat": 7.0980478,
+    "lng": 125.6087461,
+    "display_name": "Ladislawa Garden Village, 19-B Garcia Heights, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "JP Laurel Flyover": {
+    "lat": 7.0945065,
+    "lng": 125.6142304,
+    "display_name": "J. P. Laurel Avenue, Leonora, 19-B Garcia Heights, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Panacan Depot": {
+    "lat": 7.1516549,
+    "lng": 125.6589852,
+    "display_name": "Panacan, Bunawan District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Sta. Lucia Mall": {
+    "lat": 7.1331847,
+    "lng": 125.6421568,
+    "display_name": "Sta. Lucia Mall Davao, Carlos P. Garcia Highway, Ponte Verde, Catitipan, Sasa, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Milan Buhangin": {
+    "lat": 7.1091729,
+    "lng": 125.6137142,
+    "display_name": "Milan, Buhangin, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Laverna": {
+    "lat": null,
+    "lng": null
+  },
+  "Landmark": {
+    "lat": 7.1424219,
+    "lng": 125.6604157,
+    "display_name": "Landmark 1, Panacan, Bunawan District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Panacan Ave.": {
+    "lat": 7.1425891,
+    "lng": 125.6579117,
+    "display_name": "Panacan Avenue, Santo Rosario, Sasa, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "DavSam Ferry Terminal": {
+    "lat": 7.1461308,
+    "lng": 125.6634009,
+    "display_name": "Panacan, Davsam Ferry Boat Terminal, Panacan, Bunawan District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Punad Bypass": {
+    "lat": 7.1182703,
+    "lng": 125.6318831,
+    "display_name": "Punad Village Bypass Road, Pareñas Compound, Alfonso Angliongto Sr., Cabantian, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Angliongto Arcade": {
+    "lat": null,
+    "lng": null
+  },
+  "Carmelite Lanang": {
+    "lat": null,
+    "lng": null
+  },
+  "Merco Cabaguio": {
+    "lat": 7.0963253,
+    "lng": 125.6205599,
+    "display_name": "Merco, J. P. Cabaguio Avenue, Jereza, Paciano Bangoy, Agdao District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Agdao Flyover": {
+    "lat": 7.0839836,
+    "lng": 125.6244098,
+    "display_name": "Agdao Flyover, J. P. Cabaguio Avenue, San Miguel, Agdao Proper, Agdao District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Sta. Ana Sobrecarey": {
+    "lat": 7.0799214,
+    "lng": 125.6169396,
+    "display_name": "P. Sobrecarey Street, Barangay 15-B, Poblacion District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Jerome R. Castillo": {
+    "lat": 7.0968288,
+    "lng": 125.6380202,
+    "display_name": "Lugawan Sa Kanto Jerome, R. Castillo Street, Azuela Cove, Rafael Castillo, Agdao District, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Nova Tierra": {
+    "lat": 7.1128834,
+    "lng": 125.6409626,
+    "display_name": "Nova Tierra, Alfonso Angliongto Sr., Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Sasa Palengke": {
+    "lat": null,
+    "lng": null
+  },
+  "Sulpicio Rd. Sasa": {
+    "lat": 7.1276488,
+    "lng": 125.65775,
+    "display_name": "Sulpicio Road, Purok 11, Pampanga, Sasa, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Dona Salud": {
+    "lat": 7.1235947,
+    "lng": 125.6575859,
+    "display_name": "Doña Salud, Pampanga, Sasa, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Old Airport": {
+    "lat": 7.1277532,
+    "lng": 125.6528857,
+    "display_name": "Old Airport, Purok 11, Pampanga, Sasa, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Petron Dona Pilar": {
+    "lat": 7.1201013,
+    "lng": 125.6505837,
+    "display_name": "Doña Pilar 1, Pampanga, Sasa, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Starbucks Damosa": {
+    "lat": null,
+    "lng": null
+  },
+  "Coke Ulas": {
+    "lat": 7.0548791,
+    "lng": 125.5455207,
+    "display_name": "Ulas, Talomo Proper, Talomo District, Davao City, Davao Region, 8023, Philippines"
+  },
+  "Buhangin": {
+    "lat": 7.1087013,
+    "lng": 125.6134978,
+    "display_name": "Buhangin, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "McDo Pag-IBIG": {
+    "lat": 7.1087013,
+    "lng": 125.6134978,
+    "display_name": "Buhangin, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  },
+  "Philippine Nikkei Jin Kai International School": {
+    "lat": 7.1022711,
+    "lng": 125.6320109,
+    "display_name": "Philippine Nikkei Jin Kai International School, Angliongto Road, Alfonso Angliongto Sr., Cabantian, Buhangin District, Davao City, Davao Region, 8000, Philippines"
+  }
+}

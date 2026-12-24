@@ -1,0 +1,297 @@
+{
+  "updated_at": "2026-12-24T04:50:27.379Z",
+  "routes": [
+    {
+      "code": "R102",
+      "corridor": "South",
+      "name": "Toril - GE Torres (Sandawa)",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-TORIL-DISTRICT-HALL",
+        "STP-SPED-BANGKAL",
+        "STP-TAHIMIK-AVE-MATINA",
+        "STP-MATINA-CROSSING-CENTRAL-CONV",
+        "STP-KAWAYAN-DRIVE",
+        "STP-DGT",
+        "STP-WATER-DISTRICT-MATINA",
+        "STP-GE-TORRES-SANDAWA"
+      ],
+      "pm_stops": [
+        "STP-GE-TORRES-SANDAWA",
+        "STP-ALORICA-DAVAO",
+        "STP-SHRINE-HILLS-MATINA",
+        "STP-KAWAYAN-DRIVE",
+        "STP-MATINA-CROSSING-TALOMO-POLIC",
+        "STP-TAHIMIK-AVE-MATINA",
+        "STP-SPED-BANGKAL",
+        "STP-SHELL-BANGKAL",
+        "STP-COKE-ULAS",
+        "STP-MERCURY-PUAN",
+        "STP-APO-GOLF",
+        "STP-SHELL-BAGO-APLAYA",
+        "STP-IWHA",
+        "STP-GTH",
+        "STP-TORIL-DISTRICT-HALL"
+      ],
+      "am_note": null,
+      "pm_note": null,
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    },
+    {
+      "code": "R103",
+      "corridor": "South",
+      "name": "Toril - Roxas",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-TORIL-DISTRICT-HALL",
+        "STP-RED-CROSS-ROXAS"
+      ],
+      "pm_stops": [
+        "STP-RED-CROSS-ROXAS",
+        "STP-FELCRIS-CENTRALE",
+        "STP-YELLOW-FIN-QUIMPO",
+        "STP-COASTAL-ROAD-TIMES-BEACH",
+        "STP-SHELL-BAGO-APLAYA",
+        "STP-IWHA",
+        "STP-GTH",
+        "STP-TORIL-DISTRICT-HALL"
+      ],
+      "am_note": "Stops between Toril District Hall and Red Cross Roxas are not known.",
+      "pm_note": null,
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    },
+    {
+      "code": "R402",
+      "corridor": "South",
+      "name": "Mintal - GE Torres (Sandawa)",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-MINTAL-PALENGKE",
+        "STP-SPED-BANGKAL",
+        "STP-TAHIMIK-AVE-MATINA",
+        "STP-MATINA-CROSSING-CENTRAL-CONV",
+        "STP-KAWAYAN-DRIVE",
+        "STP-DGT",
+        "STP-WATER-DISTRICT-MATINA",
+        "STP-GE-TORRES-SANDAWA"
+      ],
+      "pm_stops": [
+        "STP-GE-TORRES-SANDAWA",
+        "STP-ALORICA-DAVAO",
+        "STP-SHRINE-HILLS-MATINA",
+        "STP-KAWAYAN-DRIVE",
+        "STP-MATINA-CROSSING-TALOMO-POLIC",
+        "STP-TAHIMIK-AVE-MATINA",
+        "STP-SPED-BANGKAL",
+        "STP-SHELL-BANGKAL",
+        "STP-WELLSPRING-VILLAGE",
+        "STP-CATALUNAN-PEQUENO",
+        "STP-MINTAL-PALENGKE"
+      ],
+      "am_note": null,
+      "pm_note": null,
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    },
+    {
+      "code": "R403",
+      "corridor": "South",
+      "name": "Mintal - Roxas",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-MINTAL-PALENGKE",
+        "STP-SPED-BANGKAL",
+        "STP-TAHIMIK-AVE-MATINA",
+        "STP-MATINA-CROSSING-CENTRAL-CONV",
+        "STP-KAWAYAN-DRIVE",
+        "STP-DGT",
+        "STP-WATER-DISTRICT-MATINA",
+        "STP-PICHON-ST-COR-QUIRINO-AVE",
+        "STP-GRAND-MENSENG-HOTEL",
+        "STP-CM-RECTO-AVE"
+      ],
+      "pm_stops": [
+        "STP-SAN-PEDRO-ST",
+        "STP-ALORICA-DAVAO",
+        "STP-SHRINE-HILLS-MATINA",
+        "STP-KAWAYAN-DRIVE",
+        "STP-MATINA-CROSSING-TALOMO-POLIC",
+        "STP-TAHIMIK-AVE-MATINA",
+        "STP-SPED-BANGKAL",
+        "STP-SHELL-BANGKAL",
+        "STP-WELLSPRING-VILLAGE",
+        "STP-CATALUNAN-PEQUENO",
+        "STP-MINTAL-PALENGKE"
+      ],
+      "am_note": null,
+      "pm_note": null,
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    },
+    {
+      "code": "R503",
+      "corridor": "South",
+      "name": "Bangkal - Roxas",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-HOPE-AVE-BANGKAL",
+        "STP-SPED-BANGKAL",
+        "STP-TAHIMIK-AVE-MATINA",
+        "STP-MATINA-CROSSING-CENTRAL-CONV",
+        "STP-KAWAYAN-DRIVE",
+        "STP-DGT",
+        "STP-WATER-DISTRICT-MATINA",
+        "STP-PICHON-ST-COR-QUIRINO-AVE",
+        "STP-GRAND-MENSENG-HOTEL",
+        "STP-CM-RECTO-AVE"
+      ],
+      "pm_stops": [
+        "STP-SAN-PEDRO-ST",
+        "STP-ALORICA-DAVAO",
+        "STP-SHRINE-HILLS-MATINA",
+        "STP-KAWAYAN-DRIVE",
+        "STP-MATINA-CROSSING-TALOMO-POLIC",
+        "STP-TAHIMIK-AVE-MATINA",
+        "STP-SPED-BANGKAL",
+        "STP-SHELL-BANGKAL",
+        "STP-HOPE-AVE-BANGKAL"
+      ],
+      "am_note": null,
+      "pm_note": null,
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    },
+    {
+      "code": "R603",
+      "corridor": "North",
+      "name": "Buhangin - Roxas",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-JOLLIBEE-CABANTIAN",
+        "STP-NHA-BUHANGIN",
+        "STP-BUHANGIN-GYM",
+        "STP-LADISLAWA",
+        "STP-RED-CROSS-ROXAS"
+      ],
+      "pm_stops": [
+        "STP-RED-CROSS-ROXAS",
+        "STP-JP-LAUREL-FLYOVER",
+        "STP-LADISLAWA",
+        "STP-BUHANGIN"
+      ],
+      "am_note": null,
+      "pm_note": "Final stops after Buhangin are not known.",
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    },
+    {
+      "code": "R763",
+      "corridor": "North",
+      "name": "Panacan (via Buhangin) - Roxas",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-PANACAN-DEPOT",
+        "STP-STA-LUCIA-MALL",
+        "STP-MCDO-PAG-IBIG",
+        "STP-NHA-BUHANGIN",
+        "STP-BUHANGIN-GYM",
+        "STP-LADISLAWA",
+        "STP-RED-CROSS-ROXAS"
+      ],
+      "pm_stops": [
+        "STP-RED-CROSS-ROXAS",
+        "STP-JP-LAUREL-FLYOVER",
+        "STP-LADISLAWA",
+        "STP-MILAN-BUHANGIN",
+        "STP-NHA-BUHANGIN",
+        "STP-LAVERNA",
+        "STP-LANDMARK",
+        "STP-PANACAN-AVE",
+        "STP-DAVSAM-FERRY-TERMINAL",
+        "STP-PANACAN-DEPOT"
+      ],
+      "am_note": null,
+      "pm_note": null,
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    },
+    {
+      "code": "R783",
+      "corridor": "North",
+      "name": "Panacan (via Angliongto) - Roxas",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-PANACAN-DEPOT",
+        "STP-STA-LUCIA-MALL",
+        "STP-MCDO-PAG-IBIG",
+        "STP-PUNAD-BYPASS",
+        "STP-ANGLIONGTO-ARCADE",
+        "STP-PHILIPPINE-NIKKEI-JIN-KAI-IN",
+        "STP-CARMELITE-LANANG",
+        "STP-MERCO-CABAGUIO",
+        "STP-AGDAO-FLYOVER",
+        "STP-STA-ANA-SOBRECAREY",
+        "STP-RED-CROSS-ROXAS"
+      ],
+      "pm_stops": [
+        "STP-RED-CROSS-ROXAS",
+        "STP-STA-ANA-SOBRECAREY",
+        "STP-AGDAO-FLYOVER",
+        "STP-JEROME-R-CASTILLO",
+        "STP-NOVA-TIERRA",
+        "STP-SASA-PALENGKE",
+        "STP-DAVSAM-FERRY-TERMINAL",
+        "STP-PANACAN-DEPOT"
+      ],
+      "am_note": null,
+      "pm_note": null,
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    },
+    {
+      "code": "R793",
+      "corridor": "North",
+      "name": "Panacan (via R. Castillo) - Roxas",
+      "pattern_status": "incomplete",
+      "service_hours": "Mon-Sat, 6:00-10:00 AM & 4:00-9:00 PM (Asia/Manila)",
+      "am_stops": [
+        "STP-PANACAN-DEPOT",
+        "STP-SASA-PALENGKE",
+        "STP-SULPICIO-RD-SASA",
+        "STP-DONA-SALUD",
+        "STP-OLD-AIRPORT",
+        "STP-PETRON-DONA-PILAR",
+        "STP-NOVA-TIERRA",
+        "STP-JEROME-R-CASTILLO",
+        "STP-AGDAO-FLYOVER",
+        "STP-STA-ANA-SOBRECAREY",
+        "STP-RED-CROSS-ROXAS"
+      ],
+      "pm_stops": [
+        "STP-RED-CROSS-ROXAS",
+        "STP-STA-ANA-SOBRECAREY",
+        "STP-AGDAO-FLYOVER",
+        "STP-STARBUCKS-DAMOSA",
+        "STP-ANGLIONGTO-ARCADE",
+        "STP-PUNAD-BYPASS",
+        "STP-LAVERNA",
+        "STP-LANDMARK",
+        "STP-PANACAN-AVE"
+      ],
+      "am_note": null,
+      "pm_note": null,
+      "has_am_geometry": true,
+      "has_pm_geometry": true
+    }
+  ]
+}

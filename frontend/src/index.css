@@ -1,0 +1,383 @@
+@import "@fontsource-variable/figtree/index.css";
+@import "tailwindcss";
+
+/* A phone held sideways: little height, so panels scroll as one piece. */
+@custom-variant short (@media (max-height: 500px));
+/* Sideways and wide enough for the panel to sit beside the map. LiveMapPage uses the same query. */
+@custom-variant compact (@media (min-width: 540px) and (max-width: 1023px) and (max-height: 500px));
+/* The narrowest of those, where the pill over the map needs its short form. */
+@custom-variant snug (@media (min-width: 540px) and (max-width: 699px) and (max-height: 500px));
+
+/* Blue and white, like the bus itself. Durian gold is the only accent. */
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+
+  --color-brand: #1257e0;
+  --color-brand-deep: #0a3fae;
+  --color-north: #0a72b8;
+  --color-sky: #eaf2ff;
+  --color-ink: #10233f;
+  --color-ink-soft: #55678a;
+  --color-rule: #dfe8f6;
+  --color-ground: #f4f8fe;
+  --color-paper: #ffffff;
+  --color-gold: #ffc93c;
+  --color-live: #0b8457;
+
+  --shadow-float: 0 1px 2px rgb(16 35 63 / 0.08), 0 8px 24px rgb(16 35 63 / 0.14);
+  --shadow-card: 0 1px 2px rgb(16 35 63 / 0.05), 0 4px 16px rgb(16 35 63 / 0.06);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #b9cbe8 transparent;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-ground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .on-blue :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+@layer components {
+  .panel-enter {
+    animation: panel-enter 260ms var(--ease-out-soft);
+  }
+
+  .skeleton {
+    background: var(--color-sky);
+    animation: skeleton 1.4s ease-in-out infinite alternate;
+  }
+
+  .live-dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: currentColor;
+    animation: ping 2s ease-out infinite;
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes skeleton {
+  to {
+    opacity: 0.45;
+  }
+}
+
+@keyframes ping {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+/* Map. Leaflet owns transform on every outer marker element. */
+.leaflet-container {
+  background: #f5f6f8;
+  font-family: var(--font-sans);
+}
+
+.leaflet-container .leaflet-control-attribution {
+  padding: 1px 8px;
+  border-radius: 8px 0 0;
+  background: rgb(255 255 255 / 0.8);
+  color: var(--color-ink-soft);
+  font-size: 11px;
+}
+
+.leaflet-bottom {
+  bottom: var(--map-inset-bottom, 0px);
+}
+
+.bus-marker__body {
+  position: relative;
+  display: block;
+  width: 66px;
+  height: 70px;
+  transform-origin: 50% 57%;
+  transform: scale(0.8);
+  transition:
+    opacity 200ms ease,
+    transform 240ms var(--ease-out-soft);
+}
+
+.map-near .bus-marker__body {
+  transform: scale(1);
+}
+
+.bus-marker:hover .bus-marker__body {
+  transform: scale(1.08);
+}
+
+.bus-marker__body img {
+  display: block;
+  width: 66px;
+  height: 54px;
+  /* White edge first, so the dark glass stands out from streets and lines. */
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 2px 3px rgb(16 35 63 / 0.35));
+}
+
+.bus-marker[data-west="true"] img {
+  transform: scaleX(-1);
+}
+
+.bus-marker__body b {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  padding: 2px 7px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  background: var(--color-brand);
+  color: #fff;
+  font: 700 12px/1 var(--font-sans);
+  box-shadow: 0 1px 4px rgb(16 35 63 / 0.3);
+}
+
+.bus-marker[data-dimmed="true"] .bus-marker__body {
+  opacity: 0.35;
+}
+
+.bus-marker[data-selected="true"] .bus-marker__body {
+  transform: scale(1.4);
+}
+
+.bus-marker[data-selected="true"] b {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.stop-marker {
+  display: grid;
+  place-items: center;
+}
+
+.stop-marker[hidden] {
+  display: none;
+}
+
+.stop-marker span {
+  display: grid;
+  place-items: center;
+  width: 11px;
+  height: 11px;
+  border: 2.5px solid var(--color-brand);
+  border-radius: 50%;
+  background: #fff;
+  color: #fff;
+  transition:
+    width 180ms var(--ease-out-soft),
+    height 180ms var(--ease-out-soft);
+}
+
+.stop-marker svg {
+  display: none;
+  width: 15px;
+  height: 15px;
+}
+
+.map-near .stop-marker span,
+.map-mid .stop-marker[data-onroute="true"] span,
+.stop-marker[data-picked="true"] span {
+  width: 25px;
+  height: 25px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  background: var(--color-brand);
+  box-shadow: 0 1px 4px rgb(16 35 63 / 0.35);
+}
+
+.map-near .stop-marker svg,
+.map-mid .stop-marker[data-onroute="true"] svg,
+.stop-marker[data-picked="true"] svg {
+  display: block;
+}
+
+.stop-marker:hover span {
+  background: var(--color-brand-deep);
+}
+
+.stop-marker[data-picked="true"] span {
+  width: 34px;
+  height: 34px;
+  border-width: 3px;
+  border-radius: 11px;
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.stop-marker[data-picked="true"] svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stop-eta {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--color-brand-deep);
+  font: 700 12px/20px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgb(16 35 63 / 0.28);
+}
+
+.stop-eta[data-place="off"] {
+  display: none;
+}
+
+.stop-eta[data-place="below"] {
+  top: calc(50% + 8px);
+}
+
+.stop-eta[data-place="above"] {
+  bottom: calc(50% + 8px);
+}
+
+.map-near .stop-eta[data-place="below"],
+.map-mid .stop-marker[data-onroute="true"] .stop-eta[data-place="below"] {
+  top: calc(50% + 15px);
+}
+
+.map-near .stop-eta[data-place="above"],
+.map-mid .stop-marker[data-onroute="true"] .stop-eta[data-place="above"] {
+  bottom: calc(50% + 15px);
+}
+
+.leaflet-tooltip.stop-tip {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-ink);
+  font: 600 14px/1.2 var(--font-sans);
+  box-shadow: var(--shadow-float);
+}
+
+.leaflet-tooltip.stop-tip::before {
+  border-top-color: #fff;
+}
+
+.stop-tip strong {
+  margin-left: 8px;
+  color: var(--color-brand);
+  font-weight: 800;
+}
+
+.user-dot span {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #1a73ff;
+  box-shadow: 0 1px 6px rgb(16 35 63 / 0.45);
+}
+
+.user-dot span::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: 50%;
+  background: #1a73ff;
+  animation: ping 2.4s ease-out infinite;
+}
+
+.header-bus {
+  animation: header-bus 1.4s var(--ease-out-soft) both;
+}
+
+@keyframes header-bus {
+  from {
+    transform: translateX(-24px);
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
