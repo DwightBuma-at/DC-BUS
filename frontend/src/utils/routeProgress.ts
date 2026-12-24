@@ -28,8 +28,8 @@ export interface MeasuredPattern {
 
 // Average pace in city traffic, plus time at each stop. Matches backend/data/timetable.json.
 // The bus's speed at this second would make the estimate jump at every red light.
-const AVERAGE_KPH = 22;
-const STOP_MIN = 25 / 60;
+export const AVERAGE_KPH = 22;
+export const STOP_MIN = 25 / 60;
 /** GPS drifts, so a stop only counts as passed once the bus is clearly beyond it. */
 const PASSED_MARGIN_KM = 0.08;
 

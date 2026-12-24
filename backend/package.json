@@ -9,6 +9,7 @@
     "build": "tsc",
     "seed": "tsx src/scripts/seed.ts",
     "simulate": "tsx src/scripts/simulate.ts",
+    "export-site": "tsx src/scripts/exportSite.ts",
     "prune": "tsx src/scripts/prune.ts",
     "test": "vitest run"
   },

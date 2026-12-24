@@ -84,6 +84,18 @@ export function pointAt(line: MeasuredLine, km: number): LngLat {
   return [aLng + (bLng - aLng) * t, aLat + (bLat - aLat) * t];
 }
 
+/** Compass direction of travel at a distance along the line, in degrees. */
+export function headingAt(line: MeasuredLine, km: number): number {
+  let i = line.cum.findIndex((c) => c >= km);
+  if (i < 1) i = i === -1 ? line.coords.length - 1 : 1;
+  // Zero-length segments have no heading.
+  while (i < line.coords.length - 1 && line.cum[i] === line.cum[i - 1]) i++;
+  const [aLng, aLat] = line.coords[i - 1];
+  const [bLng, bLat] = line.coords[i];
+  const deg = (Math.atan2((bLng - aLng) * KM_PER_LNG, (bLat - aLat) * KM_PER_LAT) * 180) / Math.PI;
+  return (deg + 360) % 360;
+}
+
 export function boundsOf(lines: LngLat[][]): [LngLat, LngLat] | null {
   let west = Infinity;
   let south = Infinity;

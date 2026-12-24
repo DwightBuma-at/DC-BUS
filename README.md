@@ -59,6 +59,15 @@ To try the live map at any hour, run the simulator with a pretend time (stop the
 npm --prefix backend run simulate -- --at=17:00
 ```
 
+## Hosting on Vercel
+
+The public site can be hosted without the backend: routes, stops and the timetable ship as files, and buses are placed by the clock in the browser.
+
+1. Import this repository in Vercel and leave **Root Directory** at `./`. The root `vercel.json` publishes only the `frontend` service; no environment variables are needed.
+2. After changing anything in `backend/data`, run `npm run export-site` and commit `frontend/public/data`.
+
+Staff logins, GPS tracking and the database need the backend, which needs a host that keeps a server running.
+
 ## Environment Variables
 
 ### `backend/.env`

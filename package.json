@@ -10,6 +10,7 @@
     "prepare-data": "npm --prefix backend exec -- tsx backend/src/scripts/prepareData.ts",
     "simulate": "npm --prefix backend run simulate",
     "seed": "npm --prefix backend run seed",
+    "export-site": "npm --prefix backend run export-site",
     "prune": "npm --prefix backend run prune",
     "test": "npm --prefix backend run test",
     "lint": "npm --prefix frontend run lint",

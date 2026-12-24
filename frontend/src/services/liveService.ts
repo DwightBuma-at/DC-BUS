@@ -1,10 +1,11 @@
 import axios from "axios";
+import { HOSTED_WITHOUT_BACKEND, scheduleService } from "@/services/scheduleService";
 import type { LiveBus, LiveRoute, LiveStop, ServiceMeta, Timetable } from "@/types/live";
 
 const baseURL = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "";
 const client = axios.create({ baseURL });
 
-export const liveService = {
+const apiService = {
   async getMeta(): Promise<ServiceMeta> {
     const { data } = await client.get<ServiceMeta>("/api/v1/meta/");
     return data;
@@ -49,3 +50,5 @@ export const liveService = {
     return data;
   },
 };
+
+export const liveService = HOSTED_WITHOUT_BACKEND ? { ...apiService, ...scheduleService } : apiService;

@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
+import { HOSTED_WITHOUT_BACKEND } from "@/services/scheduleService";
 import type { BusLiveStatus, LiveBus } from "@/types/live";
 import {
   TrackingWebSocketClient,
   type BusLocationMessage,
   type TrackingServerMessage,
+  type TrackingSocketCallbacks,
   type WsConnectionStatus,
 } from "@/websocket/client";
+import { ScheduleFeed } from "@/websocket/scheduleFeed";
 
 function deriveStatus(recordedAt: string, nowMs: number): BusLiveStatus {
   const ts = Date.parse(recordedAt);
@@ -69,7 +72,7 @@ export function useBusTracking(routeCode?: string): UseBusTrackingResult {
       setLastUpdatedAt(batch[batch.length - 1].recorded_at);
     };
 
-    const client = new TrackingWebSocketClient(routeCode || undefined, {
+    const callbacks: TrackingSocketCallbacks = {
       onStatusChange: (nextStatus) => {
         setStatus(nextStatus);
       },
@@ -86,7 +89,10 @@ export function useBusTracking(routeCode?: string): UseBusTrackingResult {
           flushTimer ??= window.setTimeout(flush, BATCH_MS);
         }
       },
-    });
+    };
+    const client = HOSTED_WITHOUT_BACKEND
+      ? new ScheduleFeed(callbacks)
+      : new TrackingWebSocketClient(routeCode || undefined, callbacks);
 
     client.connect();
     return () => {
