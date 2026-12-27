@@ -22,6 +22,8 @@ interface NetworkPanelProps {
   buses: LiveBus[];
   nearby: NearbyStop[];
   locationState: LocationState;
+  /** Where the rider is, when that is not Davao. */
+  place: { name: string | null; loading: boolean };
   arrivalsAt: ArrivalsAt;
   isLoading: boolean;
   isError: boolean;
@@ -37,7 +39,6 @@ interface NetworkPanelProps {
 
 const LOCATION_HELP: Partial<Record<LocationState, string>> = {
   finding: "Finding you…",
-  outside: "You’re outside Davao City",
   blocked: "Location is blocked in your browser",
   failed: "Can’t find you. Tap to retry",
 };
@@ -70,7 +71,7 @@ function StopRow({ stop, detail, eta, onSelect }: { stop: LiveStop; detail: Reac
 }
 
 export function NetworkPanel(props: NetworkPanelProps) {
-  const { query, corridor, buses, nearby, arrivalsAt, locationState } = props;
+  const { query, corridor, buses, nearby, arrivalsAt, locationState, place } = props;
   const q = query.trim().toLowerCase();
   const routes = props.routes.filter((r) => (corridor === "All" || r.corridor === corridor) && (!q || matchesRoute(r, q)));
   const found = q.length >= 2 ? props.stops.filter((s) => s.lat !== null && s.name.toLowerCase().includes(q)).slice(0, 6) : [];
@@ -129,10 +130,19 @@ export function NetworkPanel(props: NetworkPanelProps) {
             type="button"
             onClick={props.onLocate}
             disabled={locationState === "finding"}
-            className="mx-2 mb-3 flex min-h-12 w-[calc(100%-1rem)] items-center gap-3 rounded-2xl border border-rule px-4 text-left font-bold text-brand transition-colors hover:bg-sky"
+            className="mx-2 mb-3 flex min-h-12 w-[calc(100%-1rem)] items-center gap-3 rounded-2xl border border-rule px-4 py-2 text-left font-bold text-brand transition-colors hover:bg-sky"
           >
             <LocateFixed className={`size-5 shrink-0 ${locationState === "finding" ? "animate-pulse" : ""}`} aria-hidden="true" />
-            <span aria-live="polite">{LOCATION_HELP[locationState] ?? "Find stops near me"}</span>
+            <span aria-live="polite" className="min-w-0">
+              {locationState === "outside" ? (
+                <>
+                  <span className="block leading-snug">{place.name ?? (place.loading ? "Finding place name…" : "Your location")}</span>
+                  <span className="block text-sm font-medium text-ink-soft">(outside Davao City)</span>
+                </>
+              ) : (
+                (LOCATION_HELP[locationState] ?? "Find stops near me")
+              )}
+            </span>
           </button>
         )}
 

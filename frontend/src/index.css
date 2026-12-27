@@ -333,6 +333,26 @@
   font-weight: 800;
 }
 
+/* Long on a phone, so let it wrap. */
+.leaflet-tooltip.user-tip {
+  width: max-content;
+  max-width: 270px;
+  white-space: normal;
+  text-align: center;
+}
+
+.user-tip b,
+.user-tip small {
+  display: block;
+}
+
+.user-tip small {
+  margin-top: 2px;
+  color: var(--color-ink-soft);
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .user-dot span {
   position: relative;
   display: block;

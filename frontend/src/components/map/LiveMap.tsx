@@ -8,10 +8,10 @@ import "maplibre-gl/dist/maplibre-gl.css";
 // Keep it as ?url, not ?worker: minifying the worker a second time breaks it in production.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { useEffect, useRef, useState } from "react";
-import { DAVAO_INITIAL_BOUNDS, MAP_PAN_BOUNDS } from "@/constants/davao";
+import { DAVAO_INITIAL_BOUNDS, DAVAO_MIN_ZOOM, MAP_PAN_BOUNDS } from "@/constants/davao";
 import type { Direction, LiveBus, LiveRoute, LiveStop } from "@/types/live";
 import { etaText, type ArrivalsAt } from "@/utils/arrivals";
-import type { LngLat } from "@/utils/geo";
+import { formatDistance, type LngLat } from "@/utils/geo";
 import { geometryFor, stopsFor } from "@/utils/routeName";
 import type { RouteProgressResult } from "@/utils/routeProgress";
 import { useMediaQuery } from "@/utils/useMediaQuery";
@@ -27,6 +27,17 @@ const LINE = { South: "#1257e0", North: "#0a86d1" } as const;
 const SIGN_ZOOM = 13.5;
 /** The chosen route has room for signs a little earlier. */
 const ROUTE_SIGN_ZOOM = 12;
+/** Far enough out to see the whole world, for riders who are not in Davao. */
+const WORLD_MIN_ZOOM = 2;
+/** Good enough to stop re-centring on better readings, in metres. */
+const SHARP_FIX = 30;
+
+/** Close in on a sharp position; stay further out when the phone or laptop is only guessing. */
+function zoomForAccuracy({ lat, accuracy }: UserPosition): number {
+  const metresPerPxAtZoom0 = 156_543 * Math.cos((lat * Math.PI) / 180);
+  const zoom = Math.log2((metresPerPxAtZoom0 * 120) / Math.max(accuracy, 1));
+  return Math.min(16, Math.max(3, Math.floor(zoom)));
+}
 
 export interface MapInsets {
   left: number;
@@ -47,6 +58,9 @@ interface LiveMapProps {
   arrivalsAt: ArrivalsAt;
   user: UserPosition | null;
   userState: LocationState;
+  userPlace: string | null;
+  /** Goes up each time the panel asks to see the rider on the map. */
+  showMe: number;
   /** How much of the map the panel covers, in px. */
   insets: MapInsets;
   onLocate: () => void;
@@ -74,10 +88,21 @@ function stopBubble(name: string, eta: string | null): HTMLElement {
   return bubble;
 }
 
+/** Built from text nodes, because the place name comes from another service. */
+function userBubble(place: string | null, accuracy: number): HTMLElement {
+  const bubble = document.createElement("span");
+  const name = document.createElement("b");
+  name.textContent = place ?? "You’re here";
+  const note = document.createElement("small");
+  note.textContent = `(outside Davao City) · within ${formatDistance(accuracy).replace(" ", "\u00a0")}`;
+  bubble.append(name, note);
+  return bubble;
+}
+
 export function LiveMap(props: LiveMapProps) {
   const {
     routes, stops, buses, direction, selectedRoute, selectedBus, selectedStop,
-    progress, hoveredRoute, following, arrivalsAt, user, userState, insets,
+    progress, hoveredRoute, following, arrivalsAt, user, userState, userPlace, showMe, insets,
   } = props;
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -89,6 +114,7 @@ export function LiveMap(props: LiveMapProps) {
   const lines = useRef(new Map<string, L.Polyline>());
   const userLayer = useRef<{ dot: L.Marker; range: L.Circle } | null>(null);
   const centreOnUser = useRef(false);
+  const centredAccuracy = useRef(Infinity);
   const framed = useRef(false);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
@@ -116,12 +142,23 @@ export function LiveMap(props: LiveMapProps) {
     target.setView(target.unproject(point, zoom), zoom, options);
   };
 
+  /** The map is held to Davao City until a rider elsewhere asks to see where they are. */
+  const goToUser = (target: L.Map, at: UserPosition) => {
+    if (latest.current.userState === "outside") {
+      target.setMaxBounds(undefined);
+      target.setMinZoom(WORLD_MIN_ZOOM);
+    }
+    framed.current = true;
+    centredAccuracy.current = at.accuracy;
+    focusOn(target, [at.lat, at.lng], zoomForAccuracy(at), { animate: !reducedMotion, duration: 0.8 });
+  };
+
   useEffect(() => {
     if (!containerRef.current) return;
     const created = L.map(containerRef.current, {
       zoomControl: false,
       attributionControl: false,
-      minZoom: 10,
+      minZoom: DAVAO_MIN_ZOOM,
       maxZoom: 18,
       zoomSnap: 0.5,
       wheelPxPerZoomLevel: 90,
@@ -139,6 +176,12 @@ export function LiveMap(props: LiveMapProps) {
     markZoom();
     created.on("zoomend", markZoom);
     created.on("dragstart", () => latest.current.onStopFollowing());
+    // Once someone moves the map themselves, better readings no longer re-centre it.
+    const takeOver = () => {
+      centreOnUser.current = false;
+    };
+    created.getContainer().addEventListener("pointerdown", takeOver);
+    created.getContainer().addEventListener("wheel", takeOver, { passive: true });
     created.on("click", () => latest.current.onClear());
 
     const markers = stopMarkers.current;
@@ -363,26 +406,38 @@ export function LiveMap(props: LiveMapProps) {
       userLayer.current = { dot, range };
     }
     userLayer.current.dot.setLatLng(at);
-    userLayer.current.range.setLatLng(at).setRadius(Math.min(user.accuracy, 1500));
-    if (centreOnUser.current) {
-      centreOnUser.current = false;
-      focusOn(map, at, 16, { animate: !reducedMotion, duration: 0.8 });
+    userLayer.current.range.setLatLng(at).setRadius(user.accuracy);
+    const { dot } = userLayer.current;
+    if (userState === "outside") {
+      const text = userBubble(userPlace, user.accuracy);
+      if (dot.getTooltip()) dot.setTooltipContent(text);
+      else dot.bindTooltip(text, { permanent: true, direction: "top", offset: [0, -14], className: "stop-tip user-tip" });
+    } else dot.unbindTooltip();
+    // The first reading is often rough, so close in as better ones arrive.
+    if (centreOnUser.current && user.accuracy < centredAccuracy.current) {
+      if (user.accuracy <= SHARP_FIX) centreOnUser.current = false;
+      goToUser(map, user);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, user]);
+  }, [map, user, userState, userPlace]);
 
   const locate = () => {
     props.onStopFollowing();
-    if (map && user) focusOn(map, [user.lat, user.lng], 16, { animate: !reducedMotion, duration: 0.8 });
-    else {
-      centreOnUser.current = true;
-      props.onLocate();
-    }
+    centredAccuracy.current = Infinity;
+    centreOnUser.current = !user || user.accuracy > SHARP_FIX;
+    if (map && user) goToUser(map, user);
+    else props.onLocate();
   };
+
+  useEffect(() => {
+    if (showMe > 0) locate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showMe]);
 
   /** Zooms on the middle of the visible part, not on a point behind the panel. */
   const zoomBy = (step: number) => {
     if (!map) return;
+    centreOnUser.current = false;
     const { x, y } = map.getSize();
     const centre = L.point((x + insets.left) / 2, (y - insets.bottom) / 2);
     map.setZoomAround(centre, map.getZoom() + step, { animate: !reducedMotion });
@@ -390,7 +445,14 @@ export function LiveMap(props: LiveMapProps) {
 
   const showAll = () => {
     props.onStopFollowing();
-    if (map) fit(map, toBounds(DAVAO_INITIAL_BOUNDS));
+    centreOnUser.current = false;
+    if (!map) return;
+    const abroad = map.getMinZoom() < DAVAO_MIN_ZOOM;
+    fit(map, toBounds(DAVAO_INITIAL_BOUNDS), !abroad && !reducedMotion);
+    if (abroad) {
+      map.setMinZoom(DAVAO_MIN_ZOOM);
+      map.setMaxBounds(toBounds(MAP_PAN_BOUNDS));
+    }
   };
 
   const button =
@@ -407,7 +469,7 @@ export function LiveMap(props: LiveMapProps) {
           title="Show where I am"
           onClick={locate}
           className={`flex size-12 items-center justify-center rounded-2xl shadow-float transition-colors ${
-            userState === "on" ? "bg-brand text-white hover:bg-brand-deep" : "bg-white text-brand hover:bg-sky"
+            userState === "on" || userState === "outside" ? "bg-brand text-white hover:bg-brand-deep" : "bg-white text-brand hover:bg-sky"
           }`}
         >
           <LocateFixed className={`size-6 ${userState === "finding" ? "animate-pulse" : ""}`} aria-hidden="true" />

@@ -15,7 +15,10 @@ function inDavao({ lat, lng }: UserPosition): boolean {
   return lng >= west && lng <= east && lat >= south && lat <= north;
 }
 
-/** Follows the rider as they move. The position stays in this browser and is never sent anywhere. */
+/** Phones sometimes slip in a rough reading between good ones. Keep the good one for a while. */
+const KEEP_GOOD_FIX_MS = 20_000;
+
+/** Follows the rider as they move, anywhere in the world. Outside Davao, usePlaceName sends a rounded position to OpenStreetMap to name the place. */
 export function useUserLocation() {
   const [wanted, setWanted] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -41,16 +44,27 @@ export function useUserLocation() {
       setState("failed");
       return;
     }
-    setState((s) => (s === "on" ? s : "finding"));
+    setState((s) => (s === "on" || s === "outside" ? s : "finding"));
+    let best: { accuracy: number; at: number } | null = null;
     const watch = navigator.geolocation.watchPosition(
       ({ coords }) => {
         const next = { lat: coords.latitude, lng: coords.longitude, accuracy: coords.accuracy };
-        const inside = inDavao(next);
-        setPosition(inside ? next : null);
-        setState(inside ? "on" : "outside");
+        const now = Date.now();
+        if (best && next.accuracy > best.accuracy * 3 && now - best.at < KEEP_GOOD_FIX_MS) return;
+        best = { accuracy: next.accuracy, at: now };
+        setPosition(next);
+        setState(inDavao(next) ? "on" : "outside");
       },
-      (error) => setState(error.code === error.PERMISSION_DENIED ? "blocked" : "failed"),
-      { enableHighAccuracy: true, maximumAge: 5000, timeout: 20_000 }
+      (error) => {
+        if (error.code === error.PERMISSION_DENIED) {
+          setPosition(null);
+          setState("blocked");
+        } else {
+          // A missed update does not undo a position we already have.
+          setState((s) => (s === "on" || s === "outside" ? s : "failed"));
+        }
+      },
+      { enableHighAccuracy: true, maximumAge: 0, timeout: 20_000 }
     );
     return () => navigator.geolocation.clearWatch(watch);
   }, [wanted, attempt]);

@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 export type SheetSnap = "peek" | "half" | "full";
@@ -5,6 +6,7 @@ export type SheetSnap = "peek" | "half" | "full";
 const ORDER: SheetSnap[] = ["peek", "half", "full"];
 const HANDLE_PX = 28;
 const FLICK_PX_PER_MS = 0.5;
+const SHEET_ID = "map-sheet";
 
 interface BottomSheetProps {
   snap: SheetSnap;
@@ -93,13 +95,30 @@ export function BottomSheet({ snap, onSnapChange, onCover, children }: BottomShe
     onSnapChange(snap === "half" ? "full" : "half");
   };
 
+  const open = snap !== "peek";
+  const toggleLabel = open ? "Close panel" : "Open panel";
+  const ToggleIcon = open ? ChevronDown : ChevronUp;
+
   return (
     <section
       ref={sheetRef}
+      id={SHEET_ID}
       aria-label="Routes and buses"
       className="absolute inset-x-0 bottom-0 z-20 rounded-t-3xl bg-paper shadow-float transition-transform duration-300 ease-out-soft"
       style={{ height: full, transform: `translateY(${full - height}px)` }}
     >
+      {/* Sits on the left, clear of the map credits. */}
+      <button
+        type="button"
+        aria-label={toggleLabel}
+        aria-expanded={open}
+        aria-controls={SHEET_ID}
+        title={toggleLabel}
+        onClick={() => onSnapChange(open ? "peek" : "half")}
+        className="absolute bottom-full left-6 z-10 flex h-9 w-16 items-center justify-center rounded-t-2xl bg-paper text-brand shadow-[0_-4px_12px_rgb(16_35_63_/_0.12)] transition-colors hover:bg-sky"
+      >
+        <ToggleIcon className="size-5" aria-hidden="true" />
+      </button>
       <button
         type="button"
         aria-label={snap === "full" ? "Shrink panel" : "Expand panel"}

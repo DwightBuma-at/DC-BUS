@@ -14,10 +14,12 @@ import { useBusTracking } from "@/websocket/useBusTracking";
 import { BottomSheet, type SheetSnap } from "./components/BottomSheet";
 import { BusPanel } from "./components/BusPanel";
 import { NetworkPanel, type CorridorFilter, type NearbyStop } from "./components/NetworkPanel";
+import { PanelToggle } from "./components/PanelToggle";
 import { RoutePanel } from "./components/RoutePanel";
 import { ServiceBanner } from "./components/ServiceBanner";
 import { StopPanel } from "./components/StopPanel";
 import { useLiveMapData } from "./hooks/useLiveMapData";
+import { usePlaceName } from "./hooks/usePlaceName";
 import { usePreview } from "./hooks/usePreview";
 
 // Three.js and the street-level scene load only when someone opens the ride.
@@ -30,6 +32,7 @@ const NO_STOPS: LiveStop[] = [];
 const NO_TRIPS: TimetableTrip[] = [];
 const DESKTOP_PANEL = { width: 384, gap: 16 };
 const COMPACT_PANEL = { width: 284, gap: 10 };
+const PANEL_ID = "map-panel";
 
 export function LiveMapPage() {
   const { metaQuery, timetableQuery, routesQuery, stopsQuery } = useLiveMapData();
@@ -38,13 +41,23 @@ export function LiveMapPage() {
   // Same query as the "compact" variant in index.css.
   const isCompact = useMediaQuery("(min-width: 540px) and (max-width: 1023px) and (max-height: 500px)");
   const side = isDesktop ? DESKTOP_PANEL : isCompact ? COMPACT_PANEL : null;
-  const { position, state: locationState, start: locate } = useUserLocation();
+  const { position: found, state: foundState, start } = useUserLocation();
+  // Riders in Davao get nearby stops right away. Anything else about their location waits until they ask.
+  const [asked, setAsked] = useState(false);
+  const showLocation = asked || foundState === "on";
+  const position = showLocation ? found : null;
+  const locationState = showLocation ? foundState : "off";
+  const locate = () => {
+    setAsked(true);
+    start();
+  };
 
   const [query, setQuery] = useState("");
   const [corridor, setCorridor] = useState<CorridorFilter>("All");
   const [hoveredRoute, setHoveredRoute] = useState<string | null>(null);
   const [following, setFollowing] = useState(false);
   const [previewing, setPreviewing] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(true);
   const [snap, setSnap] = useState<SheetSnap>("half");
   const [covered, setCovered] = useState(0);
 
@@ -100,19 +113,24 @@ export function LiveMapPage() {
     [routes, buses, trips, activeDirection, inService, previewMinute]
   );
 
+  // Walking distances only make sense inside the city.
+  const cityPosition = locationState === "on" ? position : null;
+  const outside = locationState === "outside";
+  const place = usePlaceName(outside ? position : null);
+  const [showMe, setShowMe] = useState(0);
   const nearby = useMemo<NearbyStop[]>(() => {
-    if (!position) return [];
+    if (!cityPosition) return [];
     return stops
       .flatMap((s) =>
-        s.lat === null || s.lng === null ? [] : [{ stop: s, distance: metresBetween(position, { lat: s.lat, lng: s.lng }) }]
+        s.lat === null || s.lng === null ? [] : [{ stop: s, distance: metresBetween(cityPosition, { lat: s.lat, lng: s.lng }) }]
       )
       .sort((a, b) => a.distance - b.distance)
       .slice(0, 3);
-  }, [position, stops]);
+  }, [cityPosition, stops]);
 
   const insets = useMemo<MapInsets>(
-    () => (side ? { left: side.width + side.gap, bottom: 0 } : { left: 0, bottom: covered }),
-    [side, covered]
+    () => (side ? { left: panelOpen ? side.width + side.gap : 0, bottom: 0 } : { left: 0, bottom: covered }),
+    [side, panelOpen, covered]
   );
 
   const select = useCallback(
@@ -120,6 +138,8 @@ export function LiveMapPage() {
       setHoveredRoute(null);
       setFollowing(false);
       setParams(next as Record<string, string>);
+      // Whatever was just picked on the map shows its details in the panel.
+      if (Object.keys(next).length > 0) setPanelOpen(true);
       setSnap((s) => (Object.keys(next).length > 0 && s !== "half" ? "half" : s));
     },
     [setParams]
@@ -149,6 +169,11 @@ export function LiveMapPage() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [goUp, riding]);
 
+  // The panel explains why a rider could not be found, so do not leave it closed.
+  useEffect(() => {
+    if (locationState === "blocked" || locationState === "failed") setPanelOpen(true);
+  }, [locationState]);
+
   const rideBus = (b: LiveBus) => select({ ...(b.route_code && { route: b.route_code }), bus: shortBusNumber(b.bus_number), ride: "1" });
   const rideRoute = (code: string, dir: Direction) => select({ route: code, dir, ride: "1" });
 
@@ -157,7 +182,7 @@ export function LiveMapPage() {
       stop={stop}
       routes={routes}
       arrivals={arrivalsAt(stop.code)}
-      distance={position && stop.lat !== null && stop.lng !== null ? metresBetween(position, { lat: stop.lat, lng: stop.lng }) : null}
+      distance={cityPosition && stop.lat !== null && stop.lng !== null ? metresBetween(cityPosition, { lat: stop.lat, lng: stop.lng }) : null}
       onBack={goUp}
       onSelectBus={selectBus}
       onSelectRoute={selectRoute}
@@ -196,11 +221,12 @@ export function LiveMapPage() {
       buses={buses}
       nearby={nearby}
       locationState={locationState}
+      place={place}
       arrivalsAt={arrivalsAt}
       isLoading={routesQuery.isPending}
       isError={routesQuery.isError}
       onRetry={() => void routesQuery.refetch()}
-      onLocate={locate}
+      onLocate={outside ? () => setShowMe((n) => n + 1) : locate}
       onQueryChange={setQuery}
       onCorridorChange={setCorridor}
       onSearchFocus={() => setSnap("full")}
@@ -235,6 +261,8 @@ export function LiveMapPage() {
           arrivalsAt={arrivalsAt}
           user={position}
           userState={locationState}
+          userPlace={place.name}
+          showMe={showMe}
           insets={insets}
           onLocate={locate}
           onSelectRoute={selectRoute}
@@ -244,16 +272,38 @@ export function LiveMapPage() {
           onStopFollowing={() => setFollowing(false)}
         />
         {side && (
-          <aside
-            aria-label="Routes and buses"
-            className="absolute z-20 overflow-hidden rounded-3xl bg-paper shadow-float"
-            style={{ width: side.width, left: side.gap, top: side.gap, bottom: side.gap }}
-          >
-            {animatedPanel}
-          </aside>
+          <>
+            <aside
+              id={PANEL_ID}
+              aria-label="Routes and buses"
+              // Out of reach of the keyboard and screen readers while closed.
+              inert={!panelOpen}
+              className="absolute z-20 overflow-hidden rounded-3xl bg-paper shadow-float transition-[translate,visibility] duration-300 ease-out-soft"
+              style={{
+                width: side.width,
+                left: side.gap,
+                top: side.gap,
+                bottom: side.gap,
+                translate: panelOpen ? "0 0" : `${-(side.width + side.gap * 2)}px 0`,
+                visibility: panelOpen ? "visible" : "hidden",
+              }}
+            >
+              {animatedPanel}
+            </aside>
+            <PanelToggle
+              open={panelOpen}
+              controls={PANEL_ID}
+              left={panelOpen ? side.gap + side.width : 0}
+              onToggle={() => setPanelOpen((open) => !open)}
+            />
+          </>
         )}
         {meta && (
-          <div className="absolute left-3 top-3 z-10 compact:left-[304px] lg:left-[calc(50%+200px)] lg:top-4 lg:-translate-x-1/2">
+          <div
+            className={`absolute left-3 top-3 z-10 lg:top-4 lg:-translate-x-1/2 ${
+              panelOpen ? "compact:left-[304px] lg:left-[calc(50%+200px)]" : "lg:left-1/2"
+            }`}
+          >
             <ServiceBanner
               reconnecting={feed === "reconnecting" && !preview}
               inService={inService}
